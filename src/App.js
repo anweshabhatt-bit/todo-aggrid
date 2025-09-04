@@ -1,25 +1,41 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react'
+import Summary from "./components/Summary";
+import Todo from "./components/Todo"
 
 function App() {
+  const [tasks, setTasks] = useState([]);
+  const [showSummary, setShowSummary] = useState(false);
+
+  const addTask = (task) => {
+    setTasks([...tasks, { id: Date.now(), ...task }]);
+  };
+
+  const updateTask = (id, updatedTask) => {
+    setTasks(tasks.map((t) => (t.id === id ? { ...t, ...updatedTask } : t)));
+  };
+
+  const deleteTask = (id) => {
+    setTasks(tasks.filter((t) => t.id !== id));
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    <>
+      <h2 >TO-DO App</h2>
+      <Todo addTask={addTask} />
+
+      <button onClick={() => setShowSummary(true)}>
+        Show Summary
+      </button>
+
+      {showSummary && (
+        <Summary
+          tasks={tasks}
+          updateTask={updateTask}
+          deleteTask={deleteTask}
+        />
+      )}
+    </>
+  )
 }
 
 export default App;
