@@ -145,7 +145,7 @@ import 'ag-grid-community/styles/ag-theme-alpine.css';
 ModuleRegistry.registerModules([
   ClientSideRowModelModule,
   RowDragModule,
-  TextEditorModule, 
+  TextEditorModule,
 ]);
 
 function Summary({ tasks, updateTask, deleteTask }) {
